@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Zarr Google API Search</title>
+</head>
+<body>
+
+<h1>Zarr Google API Search</h1>
+
+<input type="file" id="fileInput" />
+<button onclick="upload()">Search</button>
+
+<div
+  id="results"
+  style="
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:20px;
+  "
+></div>
+
+<script>
+
+async function upload() {
+
+    const fileInput =
+        document.getElementById("fileInput");
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select an image");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    const response = await fetch("/search", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    const div =
+        document.getElementById("results");
+
+    div.innerHTML = "";
+
+    data.results.forEach(item => {
+
+        div.innerHTML += `
+            <div style="
+                width:300px;
+                border:1px solid #ddd;
+                border-radius:12px;
+                padding:15px;
+                box-shadow:0 2px 8px rgba(0,0,0,0.1);
+                font-family:Arial;
+            ">
+
+                <img
+                    src="${item.image}"
+                    alt="${item.title}"
+                    style="
+                        width:100%;
+                        height:400px;
+                        object-fit:cover;
+                        border-radius:10px;
+                        margin-bottom:12px;
+                    "
+                />
+
+                <h3 style="
+                    font-size:18px;
+                    margin-bottom:10px;
+                ">
+                    ${item.title}
+                </h3>
+
+                <a
+                    href="${item.url}"
+                    target="_blank"
+                    style="
+                        display:inline-block;
+                        padding:10px 14px;
+                        background:black;
+                        color:white;
+                        text-decoration:none;
+                        border-radius:8px;
+                    "
+                >
+                    View Product
+                </a>
+
+            </div>
+        `;
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# FastAPI / app uploads
+uploads/
+image_resources/
+
+# ChromaDB persistence (IMPORTANT - do not commit vector DB)
+chroma_db/
+*.sqlite
+*.db
+
+# Logs
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Node (if frontend expands later)
+node_modules/
+dist/
+build/
+
